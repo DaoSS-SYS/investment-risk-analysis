@@ -4,6 +4,10 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <!-- Идентификатор сборки ядра хранится в снимке расчёта и сверяется при повторе.
+         Он должен зависеть только от кода, а не от номера коммита и папки проекта. -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PathMap>$(MSBuildProjectDirectory)=/src/RiskEngine</PathMap>
   </PropertyGroup>
 
   <ItemGroup>

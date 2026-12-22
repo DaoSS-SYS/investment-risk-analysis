@@ -74,6 +74,12 @@ export default function InstrumentsPage() {
   const importQuotes = useMutation({
     mutationFn: (id: number) => api.instruments.importQuotes(id),
     onSuccess: (result) => {
+      if (result.status === 'Failed') {
+        message.error(`${result.ticker}: ${result.message ?? 'котировки не загружены'}`)
+        invalidate()
+        return
+      }
+
       message.success(
         `${result.ticker}: добавлено ${formatCount(result.rowsInserted)} котировок, ` +
           `обновлено ${formatCount(result.rowsUpdated)}, ${formatDuration(result.durationMs)}`,

@@ -434,7 +434,9 @@ export const api = {
         })
       ).data,
 
-    allQuotes: async (): Promise<ImportResult[]> => (await http.post('/api/import/quotes/all')).data,
+    // Загрузка идёт по всем инструментам подряд и может занять несколько минут.
+    allQuotes: async (): Promise<ImportResult[]> =>
+      (await http.post('/api/import/quotes/all', null, { timeout: 300_000 })).data,
 
     logs: async (limit = 100): Promise<ImportLogEntry[]> =>
       (await http.get('/api/import/logs', { params: { limit } })).data,

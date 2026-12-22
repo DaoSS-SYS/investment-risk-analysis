@@ -96,11 +96,25 @@ export default function AdminDashboard() {
       const inserted = results.reduce((sum, item) => sum + item.rowsInserted, 0)
       const updated = results.reduce((sum, item) => sum + item.rowsUpdated, 0)
 
+      const failed = results.filter((item) => item.status === 'Failed')
+
       setLastOperation(
-        `Котировки: обработано инструментов ${results.length}, ` +
-          `добавлено ${formatCount(inserted)} записей, обновлено ${formatCount(updated)}.`,
+        `Котировки: загружено инструментов ${results.length - failed.length} из ${results.length}, ` +
+          `добавлено ${formatCount(inserted)} записей, обновлено ${formatCount(updated)}.` +
+          (failed.length > 0
+            ? ` Не загружены: ${failed.map((item) => item.ticker).join(', ')}. ` +
+              `Причина: ${failed[0].message ?? 'не указана'}`
+            : ''),
       )
-      message.success('Котировки догружены')
+
+      if (failed.length === 0) {
+        message.success('Котировки догружены')
+      } else if (failed.length < results.length) {
+        message.warning(`Не удалось загрузить инструментов: ${failed.length} из ${results.length}`)
+      } else {
+        message.error('Котировки не загружены: источник недоступен. Прежние данные сохранены')
+      }
+
       invalidate()
     },
     onError: (error) => message.error(describeError(error)),
